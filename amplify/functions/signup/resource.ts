@@ -4,6 +4,7 @@ export const signup = defineFunction({
   name: 'signup',
   entry: './handler.ts',
   timeoutSeconds: 15,
+  runtime: 22,
   environment: {
     RESEND_API_KEY: secret('RESEND_API_KEY'),
     RESEND_SEGMENT_ID: '5286ffbd-3159-4edd-8c77-fff789792e8e', // "Living Yard launch list"
