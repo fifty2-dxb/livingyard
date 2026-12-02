@@ -2,3 +2,5 @@ node_modules
 dist
 dist-preview
 .env*.local
+.amplify
+amplify_outputs*

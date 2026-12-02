@@ -9,3 +9,4 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #c9a7
 @keyframes waIn{to{opacity:1}}
 @media(max-width:600px){.wa-float span{display:none}.wa-float{padding:13px}}
 @media(prefers-reduced-motion:reduce){.wa-float{animation:none;opacity:1}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
