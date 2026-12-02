@@ -1,0 +1,74 @@
+/* Landing: opening slat reveal from mockup 1 + Sketch to build: a scrolling story. Photo hero that slowly zooms and
+   dims as you scroll, a pergola drawn in line like The Living Concept sketches,
+   a swipeable project strip, and a timber-slat launch panel. */
+.concept{--cream:#f6f1e8;--ink:#171410;--wood:#9a7653;--muted:#6e655b;background:var(--cream);color:var(--ink);font-family:'Jost',system-ui,sans-serif;--p:0}
+.concept a{color:inherit}
+.cc-hero{position:relative;height:100svh;min-height:600px;overflow:hidden;color:#fff;display:flex;flex-direction:column}
+.cc-bg{position:absolute;inset:0;transform:scale(calc(1 + var(--p)*.18));animation:ccZoom 2.6s 1.5s cubic-bezier(.2,.7,.2,1) both}
+.cc-slide{position:absolute;inset:0;background-size:cover;background-position:center 40%;opacity:0;transform:scale(1.1);transition:opacity 1.8s ease,transform 8s ease-out}
+.cc-slide.on{opacity:1;transform:scale(1.02)}
+@keyframes ccZoom{from{transform:scale(1.18);filter:brightness(.35)}}
+.cc-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,9,.55),rgba(15,12,9,.1) 35%,rgba(15,12,9,.75));opacity:calc(1 + var(--p))}
+.cc-nav{position:relative;z-index:2;opacity:0;animation:ccFade 1s 2.6s forwards;display:flex;justify-content:space-between;align-items:center;padding:24px max(5vw,16px);font-size:14px;letter-spacing:.06em}
+.cc-nav img{height:20px;width:auto}
+.cc-hero-copy{position:relative;z-index:2;margin-top:auto;padding:0 max(5vw,16px) clamp(64px,10vh,120px);transform:translateY(calc(var(--p)*-80px));opacity:calc(1 - var(--p)*1.4)}
+.cc-hero-copy h1{margin:0 0 30px;font-weight:200;font-size:clamp(44px,7.6vw,118px);line-height:1;letter-spacing:-.025em}
+.cc-hero-copy .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.cc-hero-copy .ln>span{display:block;transform:translateY(110%);animation:ccLine 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+.cc-hero-copy .ln:nth-child(1)>span{animation-delay:2.4s}
+.cc-hero-copy .ln:nth-child(2)>span{animation-delay:2.55s}
+.cc-hero-copy .ln:nth-child(3)>span{animation-delay:2.7s}
+@keyframes ccLine{to{transform:none}}
+.cc-btn{display:inline-block;padding:15px 30px;border:1px solid rgba(255,255,255,.7);border-radius:999px;text-decoration:none;font-size:15px;opacity:0;animation:ccFade 1s 3.2s forwards;transition:background .3s,color .3s}
+.cc-btn:hover{background:#fff;color:var(--ink)}
+@keyframes ccFade{to{opacity:1}}
+.cc-scroll{position:absolute;z-index:2;right:max(5vw,16px);bottom:40px;width:1px;height:70px;background:rgba(255,255,255,.3);overflow:hidden}
+.cc-scroll span{display:block;width:1px;height:30px;background:#fff;animation:ccDrop 2s infinite}
+@keyframes ccDrop{from{transform:translateY(-30px)}to{transform:translateY(70px)}}
+.cc-story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(64px,10vw,140px) max(5vw,16px)}
+.cc-story h2,.cc-gallery h2,.cc-join h2{font-weight:300;font-size:clamp(34px,4.2vw,58px);line-height:1.05;letter-spacing:-.02em;margin:0 0 22px}
+.cc-story p{font-size:17px;line-height:1.65;color:var(--muted);max-width:34em;margin:0 0 30px}
+.cc-facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cc-facts li{border-top:1px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.cc-facts b{font-weight:500;font-size:17px}
+.cc-facts span{font-size:14px;color:var(--muted)}
+.cc-sketch{width:100%;height:auto;display:block}
+.cc-sketch .draw path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 3.2s cubic-bezier(.4,0,.2,1)}
+.cc-story-art.in .draw path{stroke-dashoffset:0}
+.cc-gallery{padding:0 0 clamp(64px,9vw,120px)}
+.cc-gal-head{display:flex;justify-content:space-between;align-items:end;padding:0 max(5vw,16px)}
+.cc-arrows{display:flex;gap:10px;margin-bottom:22px}
+.cc-arrows button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(23,20,16,.3);background:transparent;font-size:18px;cursor:pointer;transition:background .3s,color .3s}
+.cc-arrows button:hover{background:var(--ink);color:var(--cream)}
+.cc-strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 10px;scroll-padding:0 max(5vw,16px);scrollbar-width:none;outline:none}
+.cc-strip::-webkit-scrollbar{display:none}
+.cc-card{flex:0 0 clamp(260px,30vw,400px);margin:0;scroll-snap-align:start}
+.cc-img{overflow:hidden;aspect-ratio:4/5;border-radius:2px}
+.cc-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.cc-card:hover .cc-img img{transform:scale(1.07)}
+.cc-card figcaption{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding-top:14px}
+.cc-n{grid-row:span 2;font-size:14px;color:var(--wood);padding-top:4px}
+.cc-card b{font-weight:400;font-size:22px}
+.cc-card figcaption span:last-child{font-size:15px;color:var(--muted)}
+.cc-join{position:relative;background-size:cover;background-position:center;background-attachment:fixed;color:#f6f1e8;padding:clamp(80px,12vw,160px) max(5vw,16px);text-align:center}
+.cc-join::before{content:'';position:absolute;inset:0;background:rgba(18,14,10,.72)}
+.cc-join-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;max-width:640px;margin:0 auto}
+.cc-join h2{margin:0}
+.concept .countdown{display:flex;gap:clamp(14px,4vw,40px)}
+.concept .cd-unit{display:flex;flex-direction:column;align-items:center;min-width:64px}
+.concept .cd-num{font-size:clamp(36px,5vw,60px);font-weight:200;font-variant-numeric:tabular-nums;line-height:1}
+.concept .cd-label{font-size:13px;opacity:.7;margin-top:6px}
+.concept .notify{display:flex;flex-wrap:wrap;width:100%;gap:0;border-bottom:1px solid rgba(246,241,232,.6)}
+.concept .notify input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:16px 'Jost',sans-serif;padding:16px 4px;outline:none}
+.concept .notify input::placeholder{color:rgba(246,241,232,.6)}
+.concept .notify button{background:transparent;border:0;color:#fff;font:500 15px 'Jost',sans-serif;padding:16px 4px;cursor:pointer;letter-spacing:.04em}
+.concept .notify button:hover{color:#d9bf98}
+.concept .notify-err{flex-basis:100%;text-align:left;font-size:13px;color:#f1b9a4;padding:8px 0}
+.concept .notify-done{font-size:17px;margin:0}
+.cc-contact{font-size:15px;opacity:.8;margin:0}
+.cc-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:26px max(5vw,16px) 90px;font-size:14px;color:var(--muted)}
+.concept [data-reveal]{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.concept [data-reveal].in{opacity:1;transform:none}
+@media(max-width:860px){.cc-story{grid-template-columns:1fr}.cc-story-art{order:-1}.cc-join{background-attachment:scroll}}
+@media(max-width:600px){.cc-facts{grid-template-columns:1fr}.cc-arrows{display:none}.cc-card{flex-basis:78vw}.cc-nav span{display:none}}
+@media(prefers-reduced-motion:reduce){.concept *{animation:none!important;transition:none!important}.cc-hero-copy .ln>span{transform:none}.cc-btn,.cc-nav{opacity:1}.concept [data-reveal]{opacity:1;transform:none}.cc-sketch .draw path{stroke-dashoffset:0}}

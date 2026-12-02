@@ -1,0 +1,6 @@
+.intro{position:fixed;inset:0;z-index:100;pointer-events:none}
+.intro-slats{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr)}
+.intro-slats span{background:linear-gradient(90deg,#140f0a,#33251a 45%,#261b12 55%,#0e0a07);box-shadow:inset -1px 0 0 rgba(0,0,0,.6);animation:introLift 1.25s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes introLift{to{transform:translateY(-102%)}}
+.intro-logo{position:absolute;left:50%;top:50%;width:min(520px,78vw);height:auto;transform:translate(-50%,-50%) scale(1.08);opacity:0;filter:blur(10px);animation:introLogo 1.7s .1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes introLogo{45%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}80%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(.98)}100%{opacity:0;filter:blur(4px);transform:translate(-50%,-62%) scale(.96)}}
