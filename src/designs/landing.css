@@ -74,3 +74,20 @@
 @media(max-width:860px){.cc-story{grid-template-columns:1fr}.cc-story-art{order:-1}.cc-join{background-attachment:scroll}}
 @media(max-width:600px){.cc-facts{grid-template-columns:1fr}.cc-arrows{display:none}.cc-card{flex-basis:78vw}.cc-nav span{display:none}}
 @media(prefers-reduced-motion:reduce){.concept *{animation:none!important;transition:none!important}.cc-hero-copy .ln>span{transform:none}.cc-btn,.cc-nav{opacity:1}.concept [data-reveal]{opacity:1;transform:none}.cc-sketch .draw path{stroke-dashoffset:0}}
+/* Language switch */
+.cc-nav-right{display:flex;align-items:center;gap:22px}
+.cc-lang{text-decoration:none;padding:6px 14px;border:1px solid rgba(255,255,255,.5);border-radius:999px;transition:background .3s,color .3s}
+.cc-lang:hover{background:#fff;color:var(--ink)}
+.cc-lang:lang(ar){font-family:'IBM Plex Sans Arabic','Jost',sans-serif;letter-spacing:0}
+.cc-lang:lang(en){font-family:'Jost',sans-serif}
+@media(max-width:600px){.cc-nav-right>span{display:none}}
+/* Arabic (RTL): Arabic typeface, no letter-spacing or uppercase, which break joined letters */
+[dir=rtl] .concept,[dir=rtl] .wa-float,[dir=rtl] .notify input,[dir=rtl] .notify button{font-family:'IBM Plex Sans Arabic','Jost',system-ui,sans-serif}
+[dir=rtl] .concept *{letter-spacing:0!important}
+[dir=rtl] .cc-kicker{text-transform:none;font-size:clamp(14px,1.25vw,17px)}
+[dir=rtl] .cc-hero-copy .cc-headline{line-height:1.2;font-weight:200}
+[dir=rtl] .cc-story h2,[dir=rtl] .cc-gallery h2,[dir=rtl] .cc-join h2{line-height:1.3}
+[dir=rtl] .cc-scroll{right:auto;left:max(5vw,16px)}
+[dir=rtl] .wa-float{right:auto;left:max(18px,env(safe-area-inset-left))}
+[dir=rtl] .countdown{direction:rtl}
+[dir=rtl] .concept .notify-err{text-align:right}
