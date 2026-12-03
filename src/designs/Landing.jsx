@@ -6,6 +6,7 @@ import NotifyForm from '../components/NotifyForm'
 import WhatsApp from '../components/WhatsApp'
 import Intro from '../components/Intro'
 import { useReveal } from '../components/useReveal'
+import { useT } from '../i18n'
 import wordmark from '../assets/wordmark-white.png'
 import deck from '../assets/deck.jpg'
 import cabana from '../assets/cabana.jpg'
@@ -15,16 +16,10 @@ import night from '../assets/night.jpg'
 
 const heroSlides = [deck, cabana, hammock, night]
 
-const gallery = [
-  { img: cabana, t: 'Swimming Pools', d: 'Pool, deck and cabana designed as one piece.' },
-  { img: hammock, t: 'Pergolas', d: 'Shade that frames the view and the breeze.' },
-  { img: night, t: 'Glass Rooms', d: 'A room in the garden, comfortable all year.' },
-  { img: slats, t: 'Landscape', d: 'Planting, timber screens and lighting.' },
-  { img: deck, t: 'Outdoor Kitchens', d: 'Cook, dine and host outside.' },
-]
+const galleryImgs = [cabana, hammock, night, slats, deck]
 
 // Line-art pergola with palms, drawn on as it enters view.
-function Sketch() {
+function Sketch({ label }) {
   const slatsX = Array.from({ length: 22 }, (_, k) => 190 + k * 20)
   const frond = (cx, cy, s) => [-150, -115, -80, -45, -10, 25].map((a, k) => {
     const r = (a * Math.PI) / 180, L = 95 * s
@@ -33,7 +28,7 @@ function Sketch() {
     return <path key={k} d={`M${cx} ${cy} Q${mx} ${my} ${ex} ${ey}`} />
   })
   return (
-    <svg className="cc-sketch" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid meet" aria-label="Line drawing of a pergola with a daybed between two palms">
+    <svg className="cc-sketch" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label={label}>
       <g className="draw">
         <path d="M20 420 H780" />
         <path d="M110 420 C 105 330 120 230 150 150" /><path d="M122 420 C 118 330 132 232 160 152" />
@@ -54,6 +49,9 @@ function Sketch() {
 }
 
 export default function Landing() {
+  const t = useT()
+  const rtl = t.dir === 'rtl'
+  const gallery = t.gallery.map(([title, d, alt], k) => ({ img: galleryImgs[k], t: title, d, alt }))
   const hero = useRef(null)
   const [slide, setSlide] = useState(0)
   useEffect(() => { const id = setInterval(() => setSlide(v => (v + 1) % heroSlides.length), 6500); return () => clearInterval(id) }, [])
@@ -72,7 +70,7 @@ export default function Landing() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) }
   }, [])
-  const nudge = dir => { const s = strip.current; if (s) s.scrollBy({ left: dir * s.clientWidth * 0.8, behavior: 'smooth' }) }
+  const nudge = dir => { const s = strip.current; if (s) s.scrollBy({ left: (rtl ? -dir : dir) * s.clientWidth * 0.8, behavior: 'smooth' }) }
 
   return (
     <div className="concept">
@@ -84,41 +82,40 @@ export default function Landing() {
         <div className="cc-veil" />
         <header className="cc-nav">
           <img src={wordmark} alt="Living Yard" />
-          <span>{site.locations.join(' · ')}</span>
+          <span className="cc-nav-right"><span>{t.locations}</span><a href={t.otherLang.href} hrefLang={t.otherLang.lang} lang={t.otherLang.lang} className="cc-lang">{t.otherLang.label}</a></span>
         </header>
         <div className="cc-hero-copy">
-          <h1><span className="ln"><span>A new</span></span><span className="ln"><span>outdoor living</span></span><span className="ln"><span>experience is coming.</span></span></h1>
-          <a href="#cc-join" className="cc-btn">Join the launch list</a>
+          <h1 className="cc-kicker">{t.kicker}</h1>
+          <p className="cc-headline">{t.headline.map(l => <span className="ln" key={l}><span>{l}</span></span>)}</p>
+          <a href="#cc-join" className="cc-btn">{t.join}</a>
         </div>
         <div className="cc-scroll" aria-hidden="true"><span /></div>
       </section>
 
       <section className="cc-story">
         <div className="cc-story-copy" data-reveal>
-          <h2>From the first line to the last stone</h2>
-          <p>Every Living Yard garden begins as a sketch: where the shade falls, where the water sits, where you will sit in the evening. Then our own team builds it, from glass rooms and pergolas to pools and planting.</p>
+          <h2>{t.storyTitle}</h2>
+          {t.story.map(p => <p key={p}>{p}</p>)}
           <ul className="cc-facts">
-            <li><b>Design</b><span>Concepts, 3D and materials</span></li>
-            <li><b>Build</b><span>Our own crews, start to finish</span></li>
-            <li><b>Care</b><span>Planting and upkeep after handover</span></li>
+            {t.facts.map(([b, d]) => <li key={b}><b>{b}</b><span>{d}</span></li>)}
           </ul>
         </div>
-        <div className="cc-story-art" data-reveal><Sketch /></div>
+        <div className="cc-story-art" data-reveal><Sketch label={t.sketchLabel} /></div>
       </section>
 
       <section className="cc-gallery">
         <div className="cc-gal-head">
-          <h2 data-reveal>What we build</h2>
+          <h2 data-reveal>{t.galleryTitle}</h2>
           <div className="cc-arrows">
-            <button onClick={() => nudge(-1)} aria-label="Previous">←</button>
-            <button onClick={() => nudge(1)} aria-label="Next">→</button>
+            <button onClick={() => nudge(-1)} aria-label={t.prev}>{rtl ? '→' : '←'}</button>
+            <button onClick={() => nudge(1)} aria-label={t.next}>{rtl ? '←' : '→'}</button>
           </div>
         </div>
-        <div className="cc-strip" ref={strip} tabIndex={0} onKeyDown={e => { if (e.key === 'ArrowRight') nudge(1); if (e.key === 'ArrowLeft') nudge(-1) }}>
+        <div className="cc-strip" ref={strip} tabIndex={0} onKeyDown={e => { if (e.key === 'ArrowRight') nudge(rtl ? -1 : 1); if (e.key === 'ArrowLeft') nudge(rtl ? 1 : -1) }}>
           {gallery.map((g, k) => (
             <figure key={g.t} className="cc-card">
-              <div className="cc-img"><img src={g.img} alt={g.t} loading="lazy" /></div>
-              <figcaption><span className="cc-n">{String(k + 1).padStart(2, '0')}</span><b>{g.t}</b><span>{g.d}</span></figcaption>
+              <div className="cc-img"><img src={g.img} alt={g.alt} loading="lazy" /></div>
+              <figcaption><span className="cc-n">{String(k + 1).padStart(2, '0')}</span><h3>{g.t}</h3><span>{g.d}</span></figcaption>
             </figure>
           ))}
         </div>
@@ -126,15 +123,15 @@ export default function Landing() {
 
       <section className="cc-join" id="cc-join" style={{ backgroundImage: `url(${slats})` }}>
         <div className="cc-join-inner" data-reveal>
-          <h2>Launching soon</h2>
+          <h2>{t.launching}</h2>
           <Countdown />
-          <NotifyForm id="concept-email" button="Notify me" />
-          <p className="cc-contact">Planning a project now? Email <a href={`mailto:${site.email}`}>{site.email}</a> or WhatsApp {site.whatsappLabel}.</p>
+          <NotifyForm id="concept-email" />
+          <p className="cc-contact">{t.contactPre}<a href={`mailto:${site.email}`} dir="ltr">{site.email}</a>{t.contactMid}<bdi dir="ltr">{site.whatsappLabel}</bdi>{t.contactPost}</p>
         </div>
       </section>
       <footer className="cc-foot">
-        <span>Living Yard · {site.tagline}</span>
-        <span>© {new Date().getFullYear()} · Dubai & Abu Dhabi</span>
+        <span>{t.footLeft}</span>
+        <span>© {new Date().getFullYear()} · {t.footRight}</span>
       </footer>
       <WhatsApp />
     </div>

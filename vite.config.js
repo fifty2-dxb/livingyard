@@ -15,5 +15,8 @@ if (!signupUrl && existsSync('./amplify_outputs.json')) {
 export default defineConfig(({ mode }) => ({
   plugins: [react(), ...(mode === 'preview' ? [viteSingleFile()] : [])],
   define: { __SIGNUP_URL__: JSON.stringify(mode === 'preview' ? '' : signupUrl) },
-  build: mode === 'preview' ? { outDir: 'dist-preview', assetsInlineLimit: 1e8 } : {},
+  // Two pages: English at / and Arabic at /ar/ (the single-file preview is English only).
+  build: mode === 'preview'
+    ? { outDir: 'dist-preview', assetsInlineLimit: 1e8 }
+    : { rollupOptions: { input: { main: 'index.html', ar: 'ar/index.html' } } },
 }))

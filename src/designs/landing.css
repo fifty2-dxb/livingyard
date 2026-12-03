@@ -12,7 +12,8 @@
 .cc-nav{position:relative;z-index:2;opacity:0;animation:ccFade 1s 2.6s forwards;display:flex;justify-content:space-between;align-items:center;padding:24px max(5vw,16px);font-size:14px;letter-spacing:.06em}
 .cc-nav img{height:20px;width:auto}
 .cc-hero-copy{position:relative;z-index:2;margin-top:auto;padding:0 max(5vw,16px) clamp(64px,10vh,120px);transform:translateY(calc(var(--p)*-80px));opacity:calc(1 - var(--p)*1.4)}
-.cc-hero-copy h1{margin:0 0 30px;font-weight:200;font-size:clamp(44px,7.6vw,118px);line-height:1;letter-spacing:-.025em}
+.cc-kicker{margin:0 0 18px;font-weight:400;font-size:clamp(12px,1.1vw,15px);letter-spacing:.16em;text-transform:uppercase;opacity:0;animation:ccFade 1s 2.3s forwards}
+.cc-hero-copy .cc-headline{margin:0 0 30px;font-weight:200;font-size:clamp(44px,7.6vw,118px);line-height:1;letter-spacing:-.025em}
 .cc-hero-copy .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .cc-hero-copy .ln>span{display:block;transform:translateY(110%);animation:ccLine 1.2s cubic-bezier(.2,.7,.2,1) forwards}
 .cc-hero-copy .ln:nth-child(1)>span{animation-delay:2.4s}
@@ -27,7 +28,8 @@
 @keyframes ccDrop{from{transform:translateY(-30px)}to{transform:translateY(70px)}}
 .cc-story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(64px,10vw,140px) max(5vw,16px)}
 .cc-story h2,.cc-gallery h2,.cc-join h2{font-weight:300;font-size:clamp(34px,4.2vw,58px);line-height:1.05;letter-spacing:-.02em;margin:0 0 22px}
-.cc-story p{font-size:17px;line-height:1.65;color:var(--muted);max-width:34em;margin:0 0 30px}
+.cc-story p{font-size:17px;line-height:1.65;color:var(--muted);max-width:34em;margin:0 0 18px}
+.cc-story p:last-of-type{margin-bottom:30px}
 .cc-facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .cc-facts li{border-top:1px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:4px}
 .cc-facts b{font-weight:500;font-size:17px}
@@ -48,7 +50,7 @@
 .cc-card:hover .cc-img img{transform:scale(1.07)}
 .cc-card figcaption{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding-top:14px}
 .cc-n{grid-row:span 2;font-size:14px;color:var(--wood);padding-top:4px}
-.cc-card b{font-weight:400;font-size:22px}
+.cc-card h3{margin:0;font-weight:400;font-size:22px}
 .cc-card figcaption span:last-child{font-size:15px;color:var(--muted)}
 .cc-join{position:relative;background-size:cover;background-position:center;background-attachment:fixed;color:#f6f1e8;padding:clamp(80px,12vw,160px) max(5vw,16px);text-align:center}
 .cc-join::before{content:'';position:absolute;inset:0;background:rgba(18,14,10,.72)}
@@ -72,3 +74,20 @@
 @media(max-width:860px){.cc-story{grid-template-columns:1fr}.cc-story-art{order:-1}.cc-join{background-attachment:scroll}}
 @media(max-width:600px){.cc-facts{grid-template-columns:1fr}.cc-arrows{display:none}.cc-card{flex-basis:78vw}.cc-nav span{display:none}}
 @media(prefers-reduced-motion:reduce){.concept *{animation:none!important;transition:none!important}.cc-hero-copy .ln>span{transform:none}.cc-btn,.cc-nav{opacity:1}.concept [data-reveal]{opacity:1;transform:none}.cc-sketch .draw path{stroke-dashoffset:0}}
+/* Language switch */
+.cc-nav-right{display:flex;align-items:center;gap:22px}
+.cc-lang{text-decoration:none;padding:6px 14px;border:1px solid rgba(255,255,255,.5);border-radius:999px;transition:background .3s,color .3s}
+.cc-lang:hover{background:#fff;color:var(--ink)}
+.cc-lang:lang(ar){font-family:'IBM Plex Sans Arabic','Jost',sans-serif;letter-spacing:0}
+.cc-lang:lang(en){font-family:'Jost',sans-serif}
+@media(max-width:600px){.cc-nav-right>span{display:none}}
+/* Arabic (RTL): Arabic typeface, no letter-spacing or uppercase, which break joined letters */
+[dir=rtl] .concept,[dir=rtl] .wa-float,[dir=rtl] .notify input,[dir=rtl] .notify button{font-family:'IBM Plex Sans Arabic','Jost',system-ui,sans-serif}
+[dir=rtl] .concept *{letter-spacing:0!important}
+[dir=rtl] .cc-kicker{text-transform:none;font-size:clamp(14px,1.25vw,17px)}
+[dir=rtl] .cc-hero-copy .cc-headline{line-height:1.2;font-weight:200}
+[dir=rtl] .cc-story h2,[dir=rtl] .cc-gallery h2,[dir=rtl] .cc-join h2{line-height:1.3}
+[dir=rtl] .cc-scroll{right:auto;left:max(5vw,16px)}
+[dir=rtl] .wa-float{right:auto;left:max(18px,env(safe-area-inset-left))}
+[dir=rtl] .countdown{direction:rtl}
+[dir=rtl] .concept .notify-err{text-align:right}
