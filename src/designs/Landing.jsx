@@ -16,11 +16,11 @@ import night from '../assets/night.jpg'
 const heroSlides = [deck, cabana, hammock, night]
 
 const gallery = [
-  { img: cabana, t: 'Swimming Pools', d: 'Pool, deck and cabana designed as one piece.' },
-  { img: hammock, t: 'Pergolas', d: 'Shade that frames the view and the breeze.' },
-  { img: night, t: 'Glass Rooms', d: 'A room in the garden, comfortable all year.' },
-  { img: slats, t: 'Landscape', d: 'Planting, timber screens and lighting.' },
-  { img: deck, t: 'Outdoor Kitchens', d: 'Cook, dine and host outside.' },
+  { img: cabana, t: 'Swimming Pools', d: 'Pool design and construction, with deck and cabana as one piece.', alt: 'Swimming pool with deck and cabana by Living Yard in Dubai' },
+  { img: hammock, t: 'Pergolas', d: 'Aluminium, bioclimatic and timber pergolas that frame the view.', alt: 'Pergola with hanging chair by Living Yard in Dubai' },
+  { img: night, t: 'Glass Rooms', d: 'Glass rooms and garden rooms, comfortable all year in the UAE.', alt: 'Glass room garden at night by Living Yard' },
+  { img: slats, t: 'Landscape Design', d: 'Villa landscaping, planting, timber screens and lighting.', alt: 'Villa landscaping with timber screens in Dubai' },
+  { img: deck, t: 'Outdoor Kitchens', d: 'Outdoor kitchens and dining, built for hosting.', alt: 'Outdoor kitchen and timber deck by Living Yard' },
 ]
 
 // Line-art pergola with palms, drawn on as it enters view.
@@ -87,7 +87,8 @@ export default function Landing() {
           <span>{site.locations.join(' · ')}</span>
         </header>
         <div className="cc-hero-copy">
-          <h1><span className="ln"><span>A new</span></span><span className="ln"><span>outdoor living</span></span><span className="ln"><span>experience is coming.</span></span></h1>
+          <h1 className="cc-kicker">Landscaping, pergolas &amp; glass rooms in Dubai and Abu Dhabi</h1>
+          <p className="cc-headline"><span className="ln"><span>A new</span></span><span className="ln"><span>outdoor living</span></span><span className="ln"><span>experience is coming.</span></span></p>
           <a href="#cc-join" className="cc-btn">Join the launch list</a>
         </div>
         <div className="cc-scroll" aria-hidden="true"><span /></div>
@@ -96,7 +97,8 @@ export default function Landing() {
       <section className="cc-story">
         <div className="cc-story-copy" data-reveal>
           <h2>From the first line to the last stone</h2>
-          <p>Every Living Yard garden begins as a sketch: where the shade falls, where the water sits, where you will sit in the evening. Then our own team builds it, from glass rooms and pergolas to pools and planting.</p>
+          <p>Living Yard is a landscaping company in Dubai and Abu Dhabi for villas and private homes. Every garden begins as a sketch: where the shade falls, where the water sits, where you will sit in the evening. Then our own team builds it.</p>
+          <p>We design and build villa landscapes, aluminium and bioclimatic pergolas, glass rooms, swimming pools and outdoor kitchens. One team handles the whole outdoor space, from the first drawing to planting and upkeep.</p>
           <ul className="cc-facts">
             <li><b>Design</b><span>Concepts, 3D and materials</span></li>
             <li><b>Build</b><span>Our own crews, start to finish</span></li>
@@ -117,8 +119,8 @@ export default function Landing() {
         <div className="cc-strip" ref={strip} tabIndex={0} onKeyDown={e => { if (e.key === 'ArrowRight') nudge(1); if (e.key === 'ArrowLeft') nudge(-1) }}>
           {gallery.map((g, k) => (
             <figure key={g.t} className="cc-card">
-              <div className="cc-img"><img src={g.img} alt={g.t} loading="lazy" /></div>
-              <figcaption><span className="cc-n">{String(k + 1).padStart(2, '0')}</span><b>{g.t}</b><span>{g.d}</span></figcaption>
+              <div className="cc-img"><img src={g.img} alt={g.alt} loading="lazy" /></div>
+              <figcaption><span className="cc-n">{String(k + 1).padStart(2, '0')}</span><h3>{g.t}</h3><span>{g.d}</span></figcaption>
             </figure>
           ))}
         </div>
@@ -133,7 +135,7 @@ export default function Landing() {
         </div>
       </section>
       <footer className="cc-foot">
-        <span>Living Yard · {site.tagline}</span>
+        <span>Living Yard · Landscaping, pergolas, glass rooms and swimming pools</span>
         <span>© {new Date().getFullYear()} · Dubai & Abu Dhabi</span>
       </footer>
       <WhatsApp />
