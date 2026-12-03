@@ -55,6 +55,10 @@ export const handler = async (event: UrlEvent) => {
 
   const lang: Lang = data.lang === 'ar' ? 'ar' : 'en'
 
+  if (!process.env.RESEND_API_KEY) {
+    console.error('RESEND_API_KEY is not set')
+    return json(500, { error: 'not_configured' })
+  }
   const resend = new Resend(process.env.RESEND_API_KEY)
   const segmentId = process.env.RESEND_SEGMENT_ID!
 
@@ -64,7 +68,8 @@ export const handler = async (event: UrlEvent) => {
     const added = await resend.contacts.segments.add({ email, segmentId })
     if (added.error) {
       console.error('contact error', created.error, added.error)
-      return json(502, { error: 'contact_failed' })
+      // Error names only (e.g. restricted_api_key), never the key or other details.
+      return json(502, { error: 'contact_failed', reason: created.error.name || 'unknown' })
     }
     return json(200, { ok: true, existing: true })
   }
