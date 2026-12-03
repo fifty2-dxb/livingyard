@@ -8,7 +8,8 @@ const backend = defineBackend({ signup })
 const url = backend.signup.resources.lambda.addFunctionUrl({
   authType: FunctionUrlAuthType.NONE,
   cors: {
-    allowedOrigins: ['https://livingyard.ae', 'https://www.livingyard.ae', 'https://*.amplifyapp.com', 'http://localhost:5173'],
+    // Any origin: the endpoint is public anyway, and this also covers the *.amplifyapp.com preview URL.
+    allowedOrigins: ['*'],
     allowedMethods: [HttpMethod.POST],
     allowedHeaders: ['content-type'],
   },
