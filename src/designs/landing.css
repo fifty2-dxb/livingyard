@@ -91,3 +91,14 @@
 [dir=rtl] .wa-float{right:auto;left:max(18px,env(safe-area-inset-left))}
 [dir=rtl] .countdown{direction:rtl}
 [dir=rtl] .concept .notify-err{text-align:right}
+/* Links to service pages and the journal */
+.cc-card{position:relative}
+.cc-card-link{text-decoration:none}
+.cc-card-link::after{content:'';position:absolute;inset:0}
+.cc-card-link:hover{text-decoration:underline;text-underline-offset:5px}
+.cc-nav-link{text-decoration:none;opacity:.9}
+.cc-nav-link:hover{text-decoration:underline;text-underline-offset:6px}
+.cc-links{display:flex;flex-wrap:wrap;gap:12px 26px;padding:34px max(5vw,16px) 0;font-size:15px}
+.cc-links a{text-decoration:none;color:var(--ink)}
+.cc-links a:hover{text-decoration:underline}
+@media(max-width:600px){.cc-nav-link{display:none}}

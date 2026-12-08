@@ -4,3 +4,4 @@ dist-preview
 .env*.local
 .amplify
 amplify_outputs*
+dist-ssr
