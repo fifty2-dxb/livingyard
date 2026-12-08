@@ -17,6 +17,7 @@ import night from '../assets/night.jpg'
 const heroSlides = [deck, cabana, hammock, night]
 
 const galleryImgs = [cabana, hammock, night, slats, deck]
+const galleryLinks = ['/swimming-pools-dubai/', '/pergolas-dubai/', '/glass-rooms-dubai/', '/landscaping-dubai/', '/outdoor-kitchens-dubai/']
 
 // Line-art pergola with palms, drawn on as it enters view.
 function Sketch({ label }) {
@@ -82,7 +83,7 @@ export default function Landing() {
         <div className="cc-veil" />
         <header className="cc-nav">
           <img src={wordmark} alt="Living Yard" />
-          <span className="cc-nav-right"><span>{t.locations}</span><a href={t.otherLang.href} hrefLang={t.otherLang.lang} lang={t.otherLang.lang} className="cc-lang">{t.otherLang.label}</a></span>
+          <span className="cc-nav-right"><span>{t.locations}</span>{!rtl && <><a href="/services/" className="cc-nav-link">Services</a><a href="/blog/" className="cc-nav-link">Journal</a></>}<a href={t.otherLang.href} hrefLang={t.otherLang.lang} lang={t.otherLang.lang} className="cc-lang">{t.otherLang.label}</a></span>
         </header>
         <div className="cc-hero-copy">
           <h1 className="cc-kicker">{t.kicker}</h1>
@@ -115,7 +116,7 @@ export default function Landing() {
           {gallery.map((g, k) => (
             <figure key={g.t} className="cc-card">
               <div className="cc-img"><img src={g.img} alt={g.alt} loading="lazy" /></div>
-              <figcaption><span className="cc-n">{String(k + 1).padStart(2, '0')}</span><h3>{g.t}</h3><span>{g.d}</span></figcaption>
+              <figcaption><span className="cc-n">{String(k + 1).padStart(2, '0')}</span><h3>{rtl ? g.t : <a href={galleryLinks[k]} className="cc-card-link">{g.t}</a>}</h3><span>{g.d}</span></figcaption>
             </figure>
           ))}
         </div>
@@ -129,6 +130,20 @@ export default function Landing() {
           <p className="cc-contact">{t.contactPre}<a href={`mailto:${site.email}`} dir="ltr">{site.email}</a>{t.contactMid}<bdi dir="ltr">{site.whatsappLabel}</bdi>{t.contactPost}</p>
         </div>
       </section>
+      {!rtl && (
+        <nav className="cc-links" aria-label="Services and journal">
+          <a href="/services/">All services</a>
+          <a href="/landscaping-dubai/">Landscaping Dubai</a>
+          <a href="/landscaping-abu-dhabi/">Landscaping Abu Dhabi</a>
+          <a href="/pergolas-dubai/">Pergolas</a>
+          <a href="/glass-rooms-dubai/">Glass rooms</a>
+          <a href="/swimming-pools-dubai/">Swimming pools</a>
+          <a href="/outdoor-kitchens-dubai/">Outdoor kitchens</a>
+          <a href="/outdoor-lighting-dubai/">Outdoor lighting</a>
+          <a href="/garden-maintenance-dubai/">Garden maintenance</a>
+          <a href="/blog/">Journal</a>
+        </nav>
+      )}
       <footer className="cc-foot">
         <span>{t.footLeft}</span>
         <span>© {new Date().getFullYear()} · {t.footRight}</span>

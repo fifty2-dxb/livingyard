@@ -12,11 +12,12 @@ if (!signupUrl && existsSync('./amplify_outputs.json')) {
 
 // `npm run build` -> static site in dist/ (used by Amplify).
 // `npm run build:preview` -> one self-contained HTML file for sharing a preview.
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, isSsrBuild }) => ({
   plugins: [react(), ...(mode === 'preview' ? [viteSingleFile()] : [])],
   define: { __SIGNUP_URL__: JSON.stringify(mode === 'preview' ? '' : signupUrl) },
-  // Two pages: English at / and Arabic at /ar/ (the single-file preview is English only).
+  // English at / and Arabic at /ar/, plus prerendered service and blog pages (the single-file preview is English only).
+  // page.html is the template for the prerendered subpages (scripts/prerender.mjs).
   build: mode === 'preview'
     ? { outDir: 'dist-preview', assetsInlineLimit: 1e8 }
-    : { rollupOptions: { input: { main: 'index.html', ar: 'ar/index.html' } } },
+    : isSsrBuild ? {} : { rollupOptions: { input: { main: 'index.html', ar: 'ar/index.html', page: 'page.html' } } },
 }))
